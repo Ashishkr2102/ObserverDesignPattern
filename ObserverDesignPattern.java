@@ -1,66 +1,64 @@
 import java.util.*;
-interface ISubscriber {
+interface ISubscriber{
     void update();
 }
-interface Ichannel{
-    void subscribe(ISubscriber s);
-    void unsubscribe(ISubscriber s);
-    void notifySubscriber();
+interface IChannel{
+    void subscribe(ISubscriber subscriber);
+    void unsubscribe(ISubscriber subscriber);
+    void notifysubscriber();
+
 }
-class Channel implements Ichannel{
-    private List<ISubscriber> subscribers;
+class Channel implements IChannel{
+    List<ISubscriber> subscribers;
     private String name;
-    private String latestVideo;
-    public Channel(String name){
-        this.name=name;
-        this.subscribers=new ArrayList<>();
-    }
-    @Override
-    public void subscribe(ISubscriber s){
-        if(!subscribers.contains(s)){
-            subscribers.add(s);
+    private String LatestVideo; 
+       public Channel(String n){
+        this.name=n;
+        subscribers=new ArrayList<>();
+       }
+       @Override
+       public void subscribe(ISubscriber subscriber){
+       if (!subscribers.contains(subscriber)) {
+            subscribers.add(subscriber);
         }
-    }
-         @Override
-           public void unsubscribe(ISubscriber subscriber) {
-             subscribers.remove(subscriber);
-    }
 
-    @Override
-    public void notifySubscriber() {
-        for (ISubscriber sub : subscribers) {
-            sub.update();
-        }
-    }
-    
-    public void uploadVideo(String title) {
-        latestVideo = title;
-        System.out.println("\n[" + name + " uploaded \"" + title + "\"]");
-        notifySubscriber();
-    }
+       }
+       @Override 
+       public void unsubscribe(ISubscriber subscriber){
+           subscribers.remove(subscriber);
+       }
+       @Override 
+       public void notifysubscriber() {
+                for(ISubscriber sub:subscribers){
+                    sub.update();
+                }
+       }
+       public void uploadVideo(String title){
+        LatestVideo=title;
+             System.out.println("\n[" + name + " uploaded \"" + title + "\"]");
+             notifysubscriber();
+       }
+       public String getLatestVideo(){
+        return LatestVideo;
+       }
 
-    public String getVideoData() {
-        return "\nCheckout our new Video : " + latestVideo + "\n";
-    }
 }
-class Subscriber implements ISubscriber {
+class Subscriber implements ISubscriber{
     private String name;
     private Channel channel;
+    public Subscriber(String n,Channel c){
+        this.name=n;
+        this.channel=c;
 
-    public Subscriber(String name, Channel channel) {
-        this.name = name;
-        this.channel = channel;
     }
-
-    @Override
-    public void update() {
-        System.out.println("Hey " + name + "," + channel.getVideoData());
+    public void update(){
+        System.out.println("HEY"+name+channel.getLatestVideo());
     }
 }
-public  class ObserverDesignPattern{
+public class ObserverDesignPattern{
 public static void main(String args[]){
     System.out.println("Hello world");
-      Channel channel = new Channel("CoderArmy");
+        Channel channel = new Channel("CoderArmy");
 
         Subscriber subs1 = new Subscriber("Varun", channel);
         Subscriber subs2 = new Subscriber("Tarun", channel);
